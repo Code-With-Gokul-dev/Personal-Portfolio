@@ -29,13 +29,13 @@ const Loader = ({ onComplete }) => {
         >
             <div className="relative flex flex-col items-center">
                 {/* Glowing Background Blob */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-foreground/5 blur-3xl rounded-full"></div>
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-foreground/5 blur-3xl rounded-full animate-spin "></div>
                 
                 {/* Text Logo Masking Effect */}
-                <div className="text-5xl md:text-7xl font-black tracking-tighter mb-8 text-muted/30 relative select-none">
+                <div className="text-5xl md:text-7xl font-black  tracking-tighter mb-8 text-muted/30 relative select-none">
                     Gokul
                     <span 
-                        className="absolute inset-0 text-foreground overflow-hidden whitespace-nowrap transition-[width] duration-150 ease-out" 
+                        className="absolute inset-0 text-foreground overflow-hidden whitespace-nowrap transition-[width] duration-150 ease-out " 
                         style={{ width: `${progress}%` }}
                     >
                         Gokul
@@ -43,7 +43,7 @@ const Loader = ({ onComplete }) => {
                 </div>
                 
                 {/* Progress Bar */}
-                <div className="w-48 md:w-64 h-0.5 bg-line rounded-full overflow-hidden relative">
+                <div className="w-48 md:w-64 h-1 bg-line rounded-full overflow-hidden relative">
                     <div 
                         className="absolute top-0 left-0 h-full bg-foreground transition-[width] duration-150 ease-out"
                         style={{ width: `${progress}%` }}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail } from 'lucide-react';
-import { SiGithub, SiLinkedin, SiX } from 'react-icons/si';
+import { SiGithub, SiX } from 'react-icons/si';
+import { BsLinkedin } from 'react-icons/bs';
 
 export const Contact = () => {
     const [revealed, setRevealed] = useState(false);
@@ -61,9 +62,9 @@ export const Contact = () => {
                                 <SiGithub size={16} />
                             </a>
                             <a href="https://www.linkedin.com/in/gokulakrishnan-a-g8608" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                                <SiLinkedin size={16} />
+                                <BsLinkedin size={16} />
                             </a>
-                            <a href="https://x.com/GOKULAKRIS23058" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+                            <a href="https://x.com/GOKULAKRIS23058" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors"> 
                                 <SiX size={16} />
                             </a>
                         </div>

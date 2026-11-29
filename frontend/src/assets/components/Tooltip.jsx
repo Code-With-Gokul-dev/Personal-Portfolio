@@ -11,7 +11,7 @@ const Tooltip = ({ text, children, position = 'bottom', shortcut }) => {
                 ${position === 'left' ? 'right-full mr-2.5' : ''}
                 ${position === 'right' ? 'left-full ml-2.5' : ''}
             `}>
-                <div className="relative flex items-center gap-2 px-3 py-2 text-[11px] font-medium text-white bg-black dark:bg-slate-100 dark:text-slate-950 rounded-lg shadow-md whitespace-nowrap  tracking-wide">
+                <div className="relative flex items-center gap-2 px-3 py-2 text-[11px] font-medium text-white bg-black dark:bg-slate-100 dark:text-slate-950 rounded-full shadow-md whitespace-nowrap  tracking-wide">
                     <span>{text}</span>
                     {shortcut && (
                         <kbd className="px-1.5 py-0.5 font-sans font-medium bg-white/20 dark:bg-black/10 rounded-sm text-[10px] text-slate-300 dark:text-slate-600 border border-white/10 dark:border-black/5">
@@ -20,10 +20,10 @@ const Tooltip = ({ text, children, position = 'bottom', shortcut }) => {
                     )}
                     {/* Arrow */}
                     <div className={`absolute border-4 border-transparent 
-                        ${position === 'bottom' ? 'top-[-8px] left-1/2 -translate-x-1/2 border-b-black dark:border-b-slate-100' : ''}
-                        ${position === 'top' ? 'bottom-[-8px] left-1/2 -translate-x-1/2 border-t-black dark:border-t-slate-100' : ''}
-                        ${position === 'left' ? 'right-[-8px] top-1/2 -translate-y-1/2 border-l-black dark:border-l-slate-100' : ''}
-                        ${position === 'right' ? 'left-[-8px] top-1/2 -translate-y-1/2 border-r-black dark:border-r-slate-100' : ''}
+                        ${position === 'bottom' ? '-top-2 left-1/2 -translate-x-1/2 border-b-black dark:border-b-slate-100' : ''}
+                        ${position === 'top' ? '-bottom-2 left-1/2 -translate-x-1/2 border-t-black dark:border-t-slate-100' : ''}
+                        ${position === 'left' ? '-right-2 top-1/2 -translate-y-1/2 border-l-black dark:border-l-slate-100' : ''}
+                        ${position === 'right' ? '-left-2 top-1/2 -translate-y-1/2 border-r-black dark:border-r-slate-100' : ''}
                     `}></div>
                 </div>
             </div>
