@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Search, Command, ArrowRight, User, BookOpen, Wrench, Briefcase, Mail } from 'lucide-react';
+import { GrGithub, GrHomeRounded, GrLinkedin, GrResume } from 'react-icons/gr';
 
 const SEARCH_DATA = [
-    { id: 'home', label: 'Home', icon: <User size={16} />, category: 'Section' },
+    { id: 'home', label: 'Home', icon: <GrHomeRounded size={16} />, category: 'Section' },
     { id: 'about', label: 'About Me', icon: <User size={16} />, category: 'Section' },
     { id: 'education', label: 'Education', icon: <BookOpen size={16} />, category: 'Section' },
     { id: 'skills', label: 'Skills', icon: <Wrench size={16} />, category: 'Section' },
@@ -11,9 +12,9 @@ const SEARCH_DATA = [
     { id: 'contact', label: 'Contact', icon: <Mail size={16} />, category: 'Section' },
     { id: 'blog', label: 'Blog (All Posts)', icon: <BookOpen size={16} />, category: 'Page', url: '/blog' },
     { id: 'skillswap', label: 'Blog: SkillSwap Architecture', icon: <BookOpen size={16} />, category: 'Page', url: '/blog/skillswap' },
-    { id: 'github', label: 'GitHub Profile', icon: <Command size={16} />, category: 'Link', url: 'https://github.com/gokulakrishnan-777' },
-    { id: 'linkedin', label: 'LinkedIn', icon: <Command size={16} />, category: 'Link', url: 'https://www.linkedin.com/in/gokulakrishnxn/' },
-    { id: 'resume', label: 'Download Resume', icon: <Command size={16} />, category: 'Link', url: '/Gokulakrishnan__A_Full stack developer.pdf' },
+    { id: 'github', label: 'GitHub Profile', icon: <GrGithub size={16} />, category: 'Link', url: 'https://github.com/gokulakrishnan-777' },
+    { id: 'linkedin', label: 'LinkedIn', icon: <GrLinkedin size={16} />, category: 'Link', url: 'https://www.linkedin.com/in/gokulakrishnxn/' },
+    { id: 'resume', label: 'Download Resume', icon: <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></svg>, category: 'Link', url: '/Gokulakrishnan__A_Full stack developer.pdf' },
 ];
 
 const SearchModal = () => {
@@ -87,7 +88,7 @@ const SearchModal = () => {
             }
         } else {
             const HEADER = 72;
-            
+
             // Handle cross-page navigation back to home
             if (location.pathname !== '/') {
                 navigate('/', { replace: false });
@@ -139,8 +140,8 @@ const SearchModal = () => {
     return (
         <div data-lenis-prevent="true" className="fixed inset-0 z-100 flex items-start justify-center pt-[15vh] sm:pt-[20vh] px-4">
             {/* Backdrop */}
-            <div 
-                className={`fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0'}`} 
+            <div
+                className={`fixed inset-0 bg-background/50 backdrop-blur-sm transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0'}`}
                 onClick={() => setIsOpen(false)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setIsOpen(false); }}
                 role="button"
@@ -149,12 +150,11 @@ const SearchModal = () => {
             ></div>
 
             {/* Modal */}
-            <dialog 
-                className={`relative w-full max-w-xl bg-background border border-line rounded-xl shadow-2xl overflow-hidden flex flex-col duration-200 ${
-                    isOpen 
-                        ? 'animate-in fade-in zoom-in-95' 
+            <dialog
+                className={`relative w-full max-w-xl glass rounded-lg overflow-hidden flex flex-col duration-200 ${isOpen
+                        ? 'animate-in fade-in zoom-in-95'
                         : 'animate-out fade-out zoom-out-95'
-                }`}
+                    }`}
                 role="dialog"
                 aria-modal="true"
             >
@@ -191,9 +191,8 @@ const SearchModal = () => {
                                         key={item.id}
                                         onClick={() => handleSelect(item)}
                                         onMouseEnter={() => setSelectedIndex(index)}
-                                        className={`flex items-center justify-between w-full p-3 rounded-lg transition-colors cursor-pointer ${
-                                            isSelected ? 'bg-gray-100 text-accent-foreground font-medium' : 'hover:bg-muted text-foreground'
-                                        }`}
+                                        className={`flex items-center justify-between w-full p-3 rounded-lg transition-colors cursor-pointer ${isSelected ? 'bg-gray-100 text-accent-foreground font-medium' : 'hover:bg-muted text-foreground'
+                                            }`}
                                     >
                                         <div className="flex items-center gap-3">
                                             <div className={`${isSelected ? 'text-accent-foreground' : 'text-muted-foreground'}`}>
@@ -208,7 +207,7 @@ const SearchModal = () => {
                         </div>
                     )}
                 </div>
-                
+
                 {/* Footer */}
                 <div className="hidden sm:flex items-center  justify-between px-4 py-3 border-t border-line bg-muted/30 text-xs text-muted-foreground">
                     <div className="flex items-center gap-4 ">

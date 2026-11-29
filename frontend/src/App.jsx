@@ -70,45 +70,45 @@ function App() {
     return (
         <ApiProvider>
             {isLoading && <Loader onComplete={() => setIsLoading(false)} />}
-            
+
             <LazyMotion features={domAnimation}>
                 <div className={`w-full overflow-x-clip relative min-h-screen transition-opacity duration-700 ease-in-out ${isLoading ? 'opacity-0 h-screen overflow-hidden' : 'opacity-100'}`}>
-                <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
-                    <Routes location={location} key={location.pathname}>
-                        <Route path="/" element={<PageTransition><Portfolio /></PageTransition>} />
-                        <Route path="/certificates" element={
-                            <PageTransition>
-                                <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div></div>}>
-                                    <Certificates />
-                                </Suspense>
-                            </PageTransition>
-                        } />
-                        <Route path="/blog" element={
-                            <PageTransition>
-                                <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div></div>}>
-                                    <BlogList />
-                                </Suspense>
-                            </PageTransition>
-                        } />
-                        <Route path="/blog/:slug" element={
-                            <PageTransition>
-                                <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div></div>}>
-                                    <BlogPost />
-                                </Suspense>
-                            </PageTransition>
-                        } />
-                        <Route path="*" element={
-                            <PageTransition>
-                                <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div></div>}>
-                                    <NotFound />
-                                </Suspense>
-                            </PageTransition>
-                        } />
-                    </Routes>
-                </AnimatePresence>
-                <BackToTop />
-                <SearchModal />
-            </div>
+                    <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
+                        <Routes location={location} key={location.pathname}>
+                            <Route path="/" element={<PageTransition><Portfolio /></PageTransition>} />
+                            <Route path="/certificates" element={
+                                <PageTransition>
+                                    <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div></div>}>
+                                        <Certificates />
+                                    </Suspense>
+                                </PageTransition>
+                            } />
+                            <Route path="/blog" element={
+                                <PageTransition>
+                                    <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div></div>}>
+                                        <BlogList />
+                                    </Suspense>
+                                </PageTransition>
+                            } />
+                            <Route path="/blog/:slug" element={
+                                <PageTransition>
+                                    <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div></div>}>
+                                        <BlogPost />
+                                    </Suspense>
+                                </PageTransition>
+                            } />
+                            <Route path="*" element={
+                                <PageTransition>
+                                    <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div></div>}>
+                                        <NotFound />
+                                    </Suspense>
+                                </PageTransition>
+                            } />
+                        </Routes>
+                    </AnimatePresence>
+                    <BackToTop />
+                    <SearchModal />
+                </div>
             </LazyMotion>
         </ApiProvider>
     )

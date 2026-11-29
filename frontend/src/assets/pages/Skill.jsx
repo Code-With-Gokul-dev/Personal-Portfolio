@@ -1,6 +1,7 @@
 import React from 'react';
 import { Wrench, MousePointer2, Zap, Network } from 'lucide-react';
-import { SiMongodb, SiExpress, SiReact, SiNodedotjs, SiTailwindcss, SiJavascript, SiNextdotjs, SiGit, SiPostman,  SiRedux, SiJest, SiDocker, SiOpenai, SiBun, SiAnthropic, SiBootstrap, SiSupabase } from 'react-icons/si';
+import { SiMongodb, SiExpress, SiReact, SiNodedotjs, SiTailwindcss, SiJavascript, SiNextdotjs, SiGit, SiPostman,  SiRedux, SiJest, SiDocker, SiBun, SiAnthropic, SiBootstrap, SiSupabase } from 'react-icons/si';
+import { BsOpenai } from 'react-icons/bs';
 
 const Skill = () => {
     // Core tech stack
@@ -22,7 +23,7 @@ const Skill = () => {
         { name: 'Supabase', icon: <SiSupabase /> },
         { name: 'WebSocket', icon: <Network /> },
         { name: 'Bun', icon: <SiBun /> },
-        { name: 'ChatGPT', icon: <SiOpenai /> },
+        { name: 'ChatGPT', icon: <BsOpenai /> },
         { name: 'Claude', icon: <SiAnthropic /> },
         { name: 'Cursor', icon: <MousePointer2 /> },
     ];

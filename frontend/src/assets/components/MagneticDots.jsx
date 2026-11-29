@@ -48,7 +48,7 @@ const MagneticDots = () => {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             
             const isDark = document.documentElement.classList.contains('dark');
-            ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0, 0.15)';
+            ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0,0.50 )';
 
             particles.forEach(p => {
                 // physics
@@ -115,7 +115,7 @@ const MagneticDots = () => {
     return (
         <canvas
             ref={canvasRef}
-            className="absolute  inset-0 z-0 cursor-crosshair pointer-events-auto"
+            className="absolute  glass rounded-none inset-0 z-0 cursor-crosshair pointer-events-auto"
             style={{ width: '100%', height: '100%' }}
         />
     );
